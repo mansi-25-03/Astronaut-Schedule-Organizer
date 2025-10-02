@@ -1,0 +1,15 @@
+package factory;
+
+import models.Task;
+import models.TaskPriority;
+
+import java.time.LocalTime;
+
+public class TaskFactory {
+    public static Task createTask(String description, String startTime, String endTime, String priority) {
+        LocalTime start = LocalTime.parse(startTime);
+        LocalTime end = LocalTime.parse(endTime);
+        TaskPriority prio = TaskPriority.valueOf(priority.toUpperCase());
+        return new Task(description, start, end, prio);
+    }
+}
